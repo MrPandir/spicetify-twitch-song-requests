@@ -3,6 +3,8 @@ import ru from "./ru";
 import pt_br from "./pt_BR";
 import de from "./de";
 import ua from "./ua";
+import fr from "./fr";
+import es from "./es";
 
 export enum Language {
   EN = "English",
@@ -10,6 +12,8 @@ export enum Language {
   PT_BR = "Português (Brasil)",
   DE = "Deutsch",
   UA = "Українська",
+  FR = "Français",
+  ES = "Español",
 }
 
 export const locales: Record<Language, LocaleDefinition> = {
@@ -18,6 +22,8 @@ export const locales: Record<Language, LocaleDefinition> = {
   [Language.PT_BR]: pt_br,
   [Language.DE]: de,
   [Language.UA]: ua,
+  [Language.FR]: fr,
+  [Language.ES]: es,
 };
 
 export type LocaleDefinition = typeof en;
