@@ -10,11 +10,11 @@ const locale: LocaleDefinition = {
     trackNotFound: "Aucun morceau trouvé",
     tracksNotFound: "Impossible de trouver des morceaux",
 
-    addedTrack: (track: Track) => `«${track.title}» ajouté à la file d’attente`,
+    addedTrack: (track: Track) => `"${track.title}" ajouté à la file d’attente`,
     addedTracks: (count: number) => `${count} morceaux ajoutés à la file d’attente`,
 
     userAddedTrack: (user: User, track: Track) =>
-      `${user.displayName} a ajouté «${track.title}» à la file d’attente`,
+      `${user.displayName} a ajouté "${track.title}" à la file d’attente`,
     userAddedTracks: (user: User, count: number) =>
       `${user.displayName} a ajouté ${count} morceaux à la file d’attente`,
 
@@ -33,16 +33,16 @@ const locale: LocaleDefinition = {
     noAvailableCandidates: "Aucun morceau disponible à ajouter",
 
     addedTrack: (track: Track) =>
-      `«${track.title}» sélectionné aléatoirement et ajouté à la file d’attente`,
+      `"${track.title}" sélectionné aléatoirement et ajouté à la file d’attente`,
     userAddedTrack: (user: User, track: Track) =>
-      `${user.displayName} a sélectionné «${track.title}» aléatoirement et l’a ajouté à la file d’attente`,
+      `${user.displayName} a sélectionné "${track.title}" aléatoirement et l’a ajouté à la file d’attente`,
   },
 
   song: {
     noSongPlaying: "Aucun morceau n’est en cours de lecture",
 
     nowPlaying: (name: string, artists: string, requester?: QueueRequester | null) =>
-      `«${name}»` +
+      `"${name}"` +
       (!!artists ? ` par ${artists}` : "") +
       (requester?.userName ? ` | Demandé par @${requester.userName}` : ""),
   },
@@ -51,7 +51,7 @@ const locale: LocaleDefinition = {
     emptyQueue: "Votre file d’attente est vide",
     trackNotFound: "Morceau introuvable",
 
-    trackDeleted: (track: Track) => `Morceau «${track.title}» supprimé`,
+    trackDeleted: (track: Track) => `Morceau "${track.title}" supprimé`,
   },
 
   clear: {

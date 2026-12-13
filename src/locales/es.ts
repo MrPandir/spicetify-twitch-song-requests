@@ -10,11 +10,11 @@ const locale: LocaleDefinition = {
     trackNotFound: "No se encontró ninguna canción",
     tracksNotFound: "No se pudieron encontrar canciones",
 
-    addedTrack: (track: Track) => `Se añadió «${track.title}» a la cola`,
+    addedTrack: (track: Track) => `Se añadió "${track.title}" a la cola`,
     addedTracks: (count: number) => `${count} canciones añadidas a la cola`,
 
     userAddedTrack: (user: User, track: Track) =>
-      `${user.displayName} añadió «${track.title}» a la cola`,
+      `${user.displayName} añadió "${track.title}" a la cola`,
     userAddedTracks: (user: User, count: number) =>
       `${user.displayName} añadió ${count} canciones a la cola`,
 
@@ -33,16 +33,16 @@ const locale: LocaleDefinition = {
     noAvailableCandidates: "No hay canciones disponibles para añadir",
 
     addedTrack: (track: Track) =>
-      `Se seleccionó «${track.title}» al azar y se añadió a la cola`,
+      `Se seleccionó "${track.title}" al azar y se añadió a la cola`,
     userAddedTrack: (user: User, track: Track) =>
-      `${user.displayName} seleccionó «${track.title}» al azar y lo añadió a la cola`,
+      `${user.displayName} seleccionó "${track.title}" al azar y lo añadió a la cola`,
   },
 
   song: {
     noSongPlaying: "No hay ninguna canción reproduciéndose",
 
     nowPlaying: (name: string, artists: string, requester?: QueueRequester | null) =>
-      `«${name}»` +
+      `"${name}"` +
       (!!artists ? ` de ${artists}` : "") +
       (requester?.userName ? ` | Solicitada por @${requester.userName}` : ""),
   },
@@ -51,7 +51,7 @@ const locale: LocaleDefinition = {
     emptyQueue: "Tu cola está vacía",
     trackNotFound: "Canción no encontrada",
 
-    trackDeleted: (track: Track) => `Se eliminó la canción «${track.title}»`,
+    trackDeleted: (track: Track) => `Se eliminó la canción "${track.title}"`,
   },
 
   clear: {
