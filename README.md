@@ -24,7 +24,7 @@ https://github.com/user-attachments/assets/78c49447-fb57-411b-8ece-61aa75bace41
 - 🔑 Permanent Twitch token (no re-auth needed)
 - 🔮 Twitch Channel Point Rewards can trigger bot commands
 - 🔗 Supported links from: Spotify, Apple Music, YouTube Music, Deezer, TIDAL, Amazon Music, SoundCloud, Yandex Music, and many more
-- 🌍 Bot replies in: EN · RU · UA · DE · PT-BR (Your language can be added by request)
+- 🌍 Bot replies in: EN · RU · UA · DE · PT-BR · FR · ES (Your language can be added by request)
 
 # Installation
 
