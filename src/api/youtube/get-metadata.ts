@@ -1,10 +1,11 @@
+import { fetchWithRetry } from "@utils/fetch";
 import type { YouTubeVideoMetadata } from "./types";
 
 export async function getYouTubeVideoMetadata(
   url: string,
 ): Promise<YouTubeVideoMetadata | null> {
   try {
-    const response = await fetch(
+    const response = await fetchWithRetry(
       `https://www.youtube.com/oembed?url=${encodeURIComponent(url)}&format=json`,
     );
 

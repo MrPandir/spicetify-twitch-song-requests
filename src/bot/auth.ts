@@ -1,4 +1,5 @@
 import { CLIENT_ID, SCOPES } from "@config";
+import { fetchWithRetry } from "@utils/fetch";
 import { settings } from "@ui/settings";
 import type { DeviceCodeResponse, TokenResponse, TokenError } from "./types";
 
@@ -11,7 +12,7 @@ export async function getDeviceCode(): Promise<DeviceCodeResponse> {
     scopes: SCOPES,
   });
 
-  const response = await fetch(`${TWITCH_AUTH_URL}?${params}`, {
+  const response = await fetchWithRetry(`${TWITCH_AUTH_URL}?${params}`, {
     method: "POST",
   });
 
@@ -29,7 +30,7 @@ async function requestAccessToken(deviceCode: string): Promise<TokenResponse> {
     grant_type: "urn:ietf:params:oauth:grant-type:device_code",
   });
 
-  const response = await fetch(`${TWITCH_TOKEN_URL}?${params}`, {
+  const response = await fetchWithRetry(`${TWITCH_TOKEN_URL}?${params}`, {
     method: "POST",
   });
 
