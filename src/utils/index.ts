@@ -1,3 +1,4 @@
+export * from "./proxy";
 export * from "./format-channel";
 export * from "./music-services";
 export * from "./random";

@@ -1,52 +1,130 @@
+export interface SongLinkData {
+  provider?: SongLinkProvider;
+  type?: "song" | "album" | string;
+  id?: string;
+
+  title?: string;
+  artistName?: string;
+  artistIds?: string[];
+
+  albumId?: string;
+
+  thumbnail: {
+    url?: string;
+    width?: number;
+    height?: number;
+  };
+
+  links?: SongLinkDataLink[];
+
+  duration?: number;
+  explicitness?: "not_explicit" | string;
+  releaseDate?: SongLinkReleaseDate;
+
+  isrc?: string;
+  songLinkUrl?: string;
+}
+
+export interface SongLinkDataLink {
+  displayName?: string;
+  platform: SongLinkPlatform;
+  uniqueId?: string;
+  country?: string;
+  url?: string;
+  nativeAppUriDesktop?: string;
+}
+
 export interface SongLinkResponse {
-  entityUniqueId: string;
-  userCountry: string;
-  pageUrl: string;
-  entitiesByUniqueId: {
-    [key: string]: SongLinkEntity;
+  props?: {
+    pageProps?: {
+      pageData?: SongLinkPageData;
+      cookies?: Record<string, string>;
+    };
+    __N_SSP?: boolean;
   };
-  linksByPlatform: {
-    [P in SongLinkPlatform]?: P extends "spotify"
-      ? SongLinkSpotifyPlatformLink
-      : SongLinkPlatformLink;
+  page?: string;
+  query?: {
+    pages?: string[];
   };
+  buildId?: string;
+  isFallback?: boolean;
+  dynamicIds?: number[];
+  gssp?: boolean;
+  scriptLoader?: unknown[];
+}
+
+export interface SongLinkPageData {
+  pageId?: string;
+  entityUniqueId?: string;
+  sections?: SongLinkSection[];
+  entityData?: SongLinkEntity;
+  pageUrl?: string;
+  facebookPixelId?: string | null;
+}
+
+export interface SongLinkSection {
+  title?: string;
+  artistName?: string;
+  thumbnailUrl?: string;
+  thumbnailWidth?: number;
+  thumbnailHeight?: number;
+  description?: string;
+  sectionId?: string;
+  show?: boolean;
+
+  displayName?: string;
+  links?: SongLinkLink[];
+
+  url?: string;
+  uniqueId?: string;
+}
+
+export interface SongLinkLink {
+  displayName?: string;
+  linkId?: string;
+  platform?: SongLinkPlatform;
+  show?: boolean;
+  uniqueId?: string;
+  country?: string;
+  url?: string;
+  nativeAppUriDesktop?: string;
 }
 
 export interface SongLinkEntity {
-  id: string;
-  type: string;
-  title: string;
-  artistName: string;
-  thumbnailUrl: string;
-  thumbnailWidth: number;
-  thumbnailHeight: number;
-  apiProvider: SongLinkApiProvider;
-  platforms: SongLinkPlatform[];
+  provider?: SongLinkProvider;
+  type?: SongLinkEntityType;
+  id?: string;
+  title?: string;
+  artistName?: string;
+  thumbnailUrl?: string;
+  thumbnailWidth?: number;
+  thumbnailHeight?: number;
+  duration?: number;
+
+  trackNumber?: number;
+  discNumber?: number;
+  albumId?: string;
+
+  artistIds?: string[];
+  description?: string;
+  explicitness?: "not_explicit" | string;
+  isrc?: string;
+
+  releaseDate?: SongLinkReleaseDate;
 }
 
-export interface SongLinkPlatformLink {
-  country: string;
-  url: string;
-  entityUniqueId: string;
+export interface SongLinkReleaseDate {
+  year?: number;
+  month?: number;
+  day?: number;
+  hour?: number;
+  minute?: number;
 }
 
-export interface SongLinkSpotifyPlatformLink extends SongLinkPlatformLink {
-  nativeAppUriDesktop: string;
-}
+export type SongLinkEntityType =
+  "song" | "album" | "artist" | "podcast" | string;
 
-export type SongLinkPlatform =
-  | "amazonMusic"
-  | "amazonStore"
-  | "audius"
-  | "boomplay"
-  | "pandora"
-  | "soundcloud"
-  | "spotify"
-  | "yandex"
-  | "youtube"
-  | "youtubeMusic";
-
-export type SongLinkApiProvider =
+export type SongLinkProvider =
   | "amazon"
   | "audius"
   | "boomplay"
@@ -54,4 +132,23 @@ export type SongLinkApiProvider =
   | "soundcloud"
   | "spotify"
   | "yandex"
-  | "youtube";
+  | "youtube"
+  | string;
+
+export type SongLinkPlatform =
+  | "amazonMusic"
+  | "amazonStore"
+  | "anghami"
+  | "audiomack"
+  | "audius"
+  | "boomplay"
+  | "itunes"
+  | "napster"
+  | "pandora"
+  | "soundcloud"
+  | "spinrilla"
+  | "spotify"
+  | "yandex"
+  | "youtube"
+  | "youtubeMusic"
+  | string;
