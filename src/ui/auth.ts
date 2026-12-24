@@ -1,6 +1,6 @@
 import { validateToken } from "@api/twitch";
 import {
-  clearAccessToken,
+  clearAuthTokens,
   client,
   disconnect,
   getAccessToken,
@@ -103,7 +103,7 @@ async function login(
 }
 
 async function logout() {
-  clearAccessToken();
+  clearAuthTokens();
   deviceCode = undefined;
   refreshAuthButton();
 

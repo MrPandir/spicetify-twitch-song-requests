@@ -1,4 +1,4 @@
-import { clearAccessToken, reply } from "@bot";
+import { clearAuthTokens, reply } from "@bot";
 import { PREFIX } from "@config";
 import { refreshAuthButton } from "@ui/settings";
 import {
@@ -9,7 +9,7 @@ import { canExecuteCommand } from "@features/command-permissions";
 import { rewardCatalog } from "@config/reward-catalog";
 import { tryFinishRewardSetup } from "@features/channel-point-rewards/setup";
 import type { ChatUserstate } from "tmi.js";
-import { client } from "./client";
+import { client, reconnectWithRefreshedToken } from "./client";
 import { commands } from "./commands";
 import type { BotResponse, CommandExecutor, User } from "./types";
 
@@ -120,15 +120,18 @@ async function sendResponses(
   }
 }
 
-export function disconnectHandler(reason: string) {
+export async function disconnectHandler(reason: string) {
   console.log("Disconnected from Twitch:", reason);
+  
   if (reason === "Login authentication failed") {
+    if (await reconnectWithRefreshedToken()) return;
+
     Spicetify.showNotification(
       "Authentication failed. Please re-authorize.",
       true,
       30_000, // 30 seconds
     );
-    clearAccessToken();
+    clearAuthTokens();
     refreshAuthButton();
   } else {
     Spicetify.showNotification("Disconnected from Twitch", true);

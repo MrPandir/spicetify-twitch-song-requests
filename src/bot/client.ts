@@ -2,7 +2,7 @@ import { Client } from "tmi.js";
 import { disconnectHandler, handlerMessage } from "./message-processor";
 import { getChannel, refreshAuthButton } from "@ui/settings";
 import { formatChannel } from "@utils";
-import { clearAccessToken } from "./auth";
+import { clearAuthTokens, refreshAccessToken } from "./auth";
 
 export let client: Client;
 
@@ -10,7 +10,21 @@ export function isBotConnected(): boolean {
   return Boolean(client) && client.isConnected();
 }
 
-export async function initNewBot(token: string, channel: string) {
+export async function reconnectWithRefreshedToken(): Promise<boolean> {
+  const token = await refreshAccessToken();
+
+  if (!token) return false;
+
+  Spicetify.showNotification("Twitch token refreshed, reconnecting bot");
+  await initNewBot(token, getChannel(), false);
+  return true;
+}
+
+export async function initNewBot(
+  token: string,
+  channel: string,
+  allowTokenRefresh: boolean = true,
+) {
   if (client && client.isConnected()) {
     console.info("Disconnecting bot and removing listeners");
     try {
@@ -37,12 +51,14 @@ export async function initNewBot(token: string, channel: string) {
     if (typeof error !== "string") return;
 
     if (error.includes("Login authentication failed")) {
+      if (allowTokenRefresh && (await reconnectWithRefreshedToken())) return;
+
       Spicetify.showNotification(
         "Login authentication failed. Please re-authorize.",
         true,
         30_000, // 30 seconds
       );
-      clearAccessToken();
+      clearAuthTokens();
       refreshAuthButton();
     } else {
       Spicetify.showNotification(`Error connecting bot: ${error}`, true);

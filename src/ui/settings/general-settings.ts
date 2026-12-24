@@ -66,6 +66,8 @@ export async function addGeneralSettings() {
   );
 
   settings.addHidden("access_token", null);
+  settings.addHidden("refresh_token", null);
+  settings.addHidden("token_expires_at", null);
 
   await settings.pushSettings();
   registerAuthButtonRerender(refreshAuthButton);
